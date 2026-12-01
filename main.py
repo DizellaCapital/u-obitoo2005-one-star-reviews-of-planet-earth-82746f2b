@@ -17,6 +17,10 @@ def validate(line: str) -> None:
         raise ValueError("entry must be plain ASCII")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if line != line.strip():
+        raise ValueError("entry must not start or end with whitespace")
+    if line[-1] not in ".!?":
+        raise ValueError("entry must end with terminal punctuation")
 
 
 def main() -> None:
