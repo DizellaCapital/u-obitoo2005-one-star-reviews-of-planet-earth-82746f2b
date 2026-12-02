@@ -1,18 +1,18 @@
-"""One-Star Reviews of Planet Earth.
+"""One-star review of Planet Earth, v2.
 
-Writes a single original one-star review of Planet Earth to
-/output/entry.txt. Python 3.13, standard library only, runs offline.
+Writes one original single-line review to /output/entry.txt.
+Standard library only, offline, Python 3.13.
 """
 
 import os
 
-LINE = "Moved in Tuesday. The tap water is 97% salt, the heating breaks every January, and the landlord blames the tenants. One star."
+LINE = "Tried to move out. Mars is frozen, Venus is on fire, and both are run by the same landlord. Renewed the lease. One star."
 
 
-def validate(line: str) -> None:
-    """The bounty wants one plain-text line, 1-159 characters."""
-    if not 1 <= len(line) <= 159:
-        raise ValueError(f"entry must be 1-159 characters, got {len(line)}")
+def check(line):
+    """The bounty wants one plain-text line of 1-159 characters."""
+    if len(line) < 1 or len(line) > 159:
+        raise ValueError("entry must be 1-159 characters, got %d" % len(line))
     if not line.isascii():
         raise ValueError("entry must be plain ASCII")
     if "\n" in line or "\r" in line:
@@ -23,12 +23,12 @@ def validate(line: str) -> None:
         raise ValueError("entry must end with terminal punctuation")
 
 
-def main() -> None:
-    validate(LINE)
+def run():
+    check(LINE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    run()
